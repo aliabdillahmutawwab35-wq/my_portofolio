@@ -1,0 +1,50 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --color-bg-dark: #070707;
+    --color-surface-dark: #121212;
+    --color-electric-blue: #0055ff;
+    --color-electric-glow: #0044cc;
+}
+
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+        @media (prefers-reduced-motion: no-preference) {
+            scroll-behavior: smooth;
+        }
+    }
+    body {
+        background-color: var(--color-bg-dark);
+        color: #ffffff;
+        font-family: var(--font-sans);
+        antialiased: true;
+    }
+    ::selection {
+        background: var(--color-electric-blue);
+        color: #ffffff;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-electric-blue);
+        outline-offset: 3px;
+    }
+    a, button, summary, select, label[for] {
+        cursor: pointer;
+    }
+    button:disabled, [disabled] {
+        cursor: not-allowed;
+    }
+}
+
+@layer utilities {
+    .text-glow {
+        text-shadow: 0 0 20px rgba(0, 85, 255, 0.4);
+    }
+    .box-glow {
+        box-shadow: 0 0 30px rgba(0, 85, 255, 0.25);
+    }
+}
